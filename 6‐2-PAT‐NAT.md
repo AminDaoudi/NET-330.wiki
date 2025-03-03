@@ -1,3 +1,7 @@
+
+![image](https://github.com/user-attachments/assets/6ceee173-9077-4442-8ee6-7be136d3e54e)
+
+
 ROUTER 1 CONFIGURATION:
 
 Enable
