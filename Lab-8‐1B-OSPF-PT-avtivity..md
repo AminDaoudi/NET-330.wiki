@@ -1,51 +1,67 @@
-**Data Center Router Configurations**
-
-![image](https://github.com/user-attachments/assets/134b7f9e-88af-4b22-8080-dac1b93463e6)
-![image](https://github.com/user-attachments/assets/0a5117f2-205c-4fbe-9dad-d2af47c980c4)
-
-Border Router Configurations
-
-![image](https://github.com/user-attachments/assets/2274398a-9153-47e2-81c1-b6ef5e7fad7b)
-
-West Router Configurations
-
-![image](https://github.com/user-attachments/assets/770df868-16ef-4c65-a9b1-4a9f939fd17c)
-
-East Router Configurations 
-
-![image](https://github.com/user-attachments/assets/48865c4b-ccec-445c-b70f-88611f39cf1e)
+**Border Router: Network 1**
 
 
+enable
+config terminal
+hostname Amin-Border-Router1
+interface GigabitEthernet 0/0
+no shutdown
+ip address 10.28.1.1 255.255.255.248
+exit
+router ospf 1
+network 10.28.1.0 0.0.0.7 area 0
 
+**East Router: Network 2**
 
-**OSPF ON ROUTERS NOTES:**
+enable
+config terminal
+hostname Amin-East-Router2
+interface GigabitEthernet 0/0
+no shutdown
+ip address 10.28.1.21 255.255.255.252
+exit
+interface GigabitEthernet 0/1
+no shutdown
+ip address 10.28.20.1 255.255.255.0
+router ospf 1
+network 10.28.1.20 0.0.0.3 area 0
+network 10.28.20.0 0.0.0.255 area 0
 
-**BOARDER Router:**
+**Data Center: Network 3**
 
-![image](https://github.com/user-attachments/assets/ba74964a-3f32-4341-9f7d-0828a05244e4)
+enable
+config terminal
+hostname Amin-DataCenter-Router3
+interface GigabitEthernet 0/0
+no shutdown
+ip address 10.28.1.22 255.255.255.252
+exit
+interface GigabitEthernet 0/1
+no shutdown
+ip address 10.28.1.33 255.255.255.252
+exit
+interface GigabitEthernet 0/2
+no shutdown
+ip address 10.28.1.2 255.255.255.248
+exit
+router ospf 1
+network 10.28.1.0 0.0.0.7 area 0
+network 10.28.1.32 0.0.0.3 area 0
+network 10.28.1.20 0.0.0.3 area 0
 
+West Router: Network 4
 
-**DATA CENTER ROUTER**
-
-![image](https://github.com/user-attachments/assets/7efa742f-7841-44ef-bbb7-49ea3dc419a4)
-
-
-
-**WEST ROUTER**
-
-![image](https://github.com/user-attachments/assets/9b247ee0-1107-45de-acd0-41117091c683)
-
-
-**EAST ROUTER**
-
-![image](https://github.com/user-attachments/assets/64df7eb0-d663-4d32-9b9f-c400ab82d111)
-
-
-
-
-
-
-
-
-
-
+enable
+config terminal
+hostname Amin-West-Router4
+interface GigabitEthernet 0/0
+no shutdown
+ip address 10.28.1.34 255.255.255.252
+exit
+interface GigabitEthernet 0/1
+no shutdown
+ip address 10.28.40.1 255.255.255.0
+exit
+router ospf 1
+network 10.28.1.32 0.0.0.3 area 0
+network 10.28.40.0 0.0.0.255 area 0
