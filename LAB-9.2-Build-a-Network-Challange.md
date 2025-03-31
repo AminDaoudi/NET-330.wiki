@@ -1,3 +1,10 @@
+# What is BGP routing?
+
+BGP (Border Gateway Protocol) is a routing protocol used to exchange routing information between different networks, known as autonomous systems (AS). It is the protocol that makes the internet work by helping routers decide the best paths for data to travel across large networks. BGP is often used by internet service providers (ISPs) and large organizations to manage how data enters and leaves their networks. It’s designed to handle complex routing decisions and ensure reliable communication between different parts of the internet.
+
+BGP configurations in packet tracer:
+You will see them in the commands below.
+
 # CONFIGURATIONS:
 
 **Vermont-ISP**
